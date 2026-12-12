@@ -1,7 +1,5 @@
+const app = require('./src/server');
 
-const app = require('./src/server')
-
-
-app.listen(3000,"localhost",611,() => {
-    console.log("sever start");
+app.listen(3000,() =>{ 
+    console.log("server started");
 });

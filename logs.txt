@@ -7,5 +7,5 @@
 cluster:
 username : itsclash22786_db_user
 password : ud9MHy02xREhddzE
-uri = "mongodb+srv://itsclash22786_db_user:ud9MHy02xREhddzE/test?retryWrites=true&w=majority";
+url = "mongodb+srv://itsclash22786_db_user:ud9MHy02xREhddzE/test?retryWrites=true&w=majority";
 

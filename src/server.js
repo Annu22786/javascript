@@ -14,4 +14,27 @@ app.post("/notes",async (req,res)=>{
   });
   res.status(201).json({ message : "notes created sucesfull . You can view now"})
 });
+app.get("/notes",async (req,res)=>{
+
+  const notes = await notemodel.find()
+  res.status(200).json({
+    note : notes,
+  });
+});
+app.delete("/notes/:id",async (req,res)=>{
+ const _id = req.params.id;
+ await notemodel.findOneAndDelete(_id);
+  res.status(200).json({
+    id : _id,
+    notes:"deleted succesfull",
+  });
+});
+app.patch("/notes/:id",async (req,res)=>{
+  const id = req.params.id;
+  const update = req.body.description;
+  await notemodel.findOneAndUpdate({_id:id},{description:update});
+  res.status(201).json({
+    message:"updated succesfull"
+  });
+});
 module.exports = app;

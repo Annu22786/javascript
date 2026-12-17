@@ -1,6 +1,10 @@
 const express = require('express');
 const app = express();
-const notemodel = require("./module/dbschema.model")
+const notemodel = require("./module/dbschema.model");
+
+const multer = require('multer');
+const upload = multer();
+
 app.use(express.json())
 app.get('/',(req,res) => {
 res.send("hello world");
@@ -34,7 +38,12 @@ app.patch("/notes/:id",async (req,res)=>{
   const update = req.body.description;
   await notemodel.findOneAndUpdate({_id:id},{description:update});
   res.status(201).json({
-    message:"updated succesfull"
+    message:"updated succesfull",
   });
 });
+
+app.put('/create-post',upload.single('image'),(req,res)=>{
+  console.log(req.body);
+});
+
 module.exports = app;

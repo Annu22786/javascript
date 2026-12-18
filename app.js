@@ -1,6 +1,6 @@
 const app = require('./src/server');
 const connectdb = require('./src/DB/db');
-
+require("dotenv").config();
 
 connectdb();
 

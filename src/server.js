@@ -2,6 +2,7 @@ const express = require('express');
 const app = express();
 const notemodel = require("./module/dbschema.model");
 const uploadfile = require("./services/image.services");
+require("dotenv").config();
 
 const multer = require('multer');
 const upload = multer({storage : multer.memoryStorage()});
@@ -48,6 +49,7 @@ app.post('/create-post',upload.single('image'),async (req,res)=>{
   console.log(req.file);
   const result = await uploadfile(req.file.buffer);
   console.log(result)
+  res.status(201).send("response taken");
 });
 
 module.exports = app;

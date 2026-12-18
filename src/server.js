@@ -1,9 +1,10 @@
 const express = require('express');
 const app = express();
 const notemodel = require("./module/dbschema.model");
+const uploadfile = require("./services/image.services");
 
 const multer = require('multer');
-const upload = multer();
+const upload = multer({storage : multer.memoryStorage()});
 
 app.use(express.json())
 app.get('/',(req,res) => {
@@ -42,8 +43,11 @@ app.patch("/notes/:id",async (req,res)=>{
   });
 });
 
-app.put('/create-post',upload.single('image'),(req,res)=>{
+app.post('/create-post',upload.single('image'),async (req,res)=>{
   console.log(req.body);
+  console.log(req.file);
+  const result = await uploadfile(req.file.buffer);
+  console.log(result)
 });
 
 module.exports = app;
